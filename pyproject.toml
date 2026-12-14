@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osmium"
+version = "0.1.0"
+description = "Unit cost price (PRU) calculator for equity portfolios, following French tax rules."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Nicolas Leonard de Juvigny" }]
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+osmium = "osmium.__main__:main"
+
+[tool.setuptools]
+packages = ["osmium"]
+
+[tool.setuptools.package-data]
+osmium = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
