@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Osmium</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/theme.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1>Osmium</h1>
+    <button type="button" class="ghost" id="reset" hidden>Effacer</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel" aria-label="Nouvelle opération">
+      <form id="op-form" novalidate>
+        <div class="segmented" role="radiogroup" aria-label="Sens">
+          <input type="radio" name="side" id="side-buy" value="buy" checked>
+          <label for="side-buy">Achat</label>
+          <input type="radio" name="side" id="side-sell" value="sell">
+          <label for="side-sell">Vente</label>
+        </div>
+
+        <div class="field">
+          <label for="isin">ISIN</label>
+          <div class="input-wrap">
+            <input id="isin" class="mono" autocomplete="off" spellcheck="false" maxlength="16" placeholder="FR0000120271">
+            <span class="isin-state" id="isin-state" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="name">Nom</label>
+          <input id="name" autocomplete="off" placeholder="Facultatif">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" inputmode="numeric" placeholder="JJ/MM/AAAA" maxlength="10">
+          </div>
+          <div class="field">
+            <label for="currency">Devise</label>
+            <select id="currency"></select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="quantity">Quantité</label>
+            <input id="quantity" inputmode="decimal" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="price">Prix</label>
+            <div class="input-wrap">
+              <input id="price" inputmode="decimal" placeholder="0,00">
+              <span class="suffix" id="price-suffix">€</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" id="fx-field" hidden>
+          <label for="fx">1 € = <span id="fx-currency">USD</span></label>
+          <input id="fx" inputmode="decimal" placeholder="1,08">
+        </div>
+
+        <div class="fees">
+          <div class="fee" data-kind="brokerage">
+            <label for="fee-brokerage">Courtage</label>
+            <input id="fee-brokerage" inputmode="decimal" placeholder="0">
+            <div class="unit-toggle" role="group" aria-label="Unité">
+              <button type="button" data-mode="amount" class="on">€</button>
+              <button type="button" data-mode="percent">%</button>
+            </div>
+          </div>
+          <div class="fee" data-kind="transaction_tax" id="fee-tax-row">
+            <label for="fee-transaction_tax">TTF</label>
+            <input id="fee-transaction_tax" inputmode="decimal" placeholder="0">
+            <div class="unit-toggle" role="group" aria-label="Unité">
+              <button type="button" data-mode="amount">€</button>
+              <button type="button" data-mode="percent" class="on">%</button>
+            </div>
+          </div>
+          <div class="fee" data-kind="fx" id="fee-fx-row" hidden>
+            <label for="fee-fx">Change</label>
+            <input id="fee-fx" inputmode="decimal" placeholder="0">
+            <div class="unit-toggle" role="group" aria-label="Unité">
+              <button type="button" data-mode="amount">€</button>
+              <button type="button" data-mode="percent" class="on">%</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview">
+          <span>Total</span>
+          <strong id="pv-total">—</strong>
+        </div>
+
+        <p class="error" id="form-error" role="alert" hidden></p>
+
+        <button type="submit" class="primary" id="submit">Ajouter</button>
+      </form>
+    </section>
+
+    <section class="results" aria-label="Portefeuille">
+      <div class="stats">
+        <div class="stat"><span>Investi</span><strong id="st-basis">0,00 €</strong></div>
+        <div class="stat"><span>Plus-value</span><strong id="st-gain">0,00 €</strong></div>
+        <div class="stat"><span>Frais</span><strong id="st-fees">0,00 €</strong></div>
+      </div>
+
+      <div class="panel table-panel">
+        <p class="empty" id="empty">Aucune opération</p>
+        <table class="positions" id="positions" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Action</th>
+              <th scope="col" class="num">Qté</th>
+              <th scope="col" class="num">PRU</th>
+              <th scope="col" class="num">Investi</th>
+              <th scope="col" class="num">Plus-value</th>
+            </tr>
+          </thead>
+          <tbody id="positions-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
